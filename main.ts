@@ -10,6 +10,7 @@ const negotiation: ToddlerLine = {
 };
 
 const toddlerWords = negotiation.text.split(/\s+/).filter(Boolean);
+const toddlerCharCount = [...negotiation.text].length;
 if (toddlerWords.length < 3) {
   throw new Error("a toddler negotiation needs actual bargaining");
 }
@@ -23,4 +24,4 @@ if (negotiation.text.includes("\n")) {
 const toddlerOutDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(toddlerOutDir, { recursive: true });
 writeFileSync(join(toddlerOutDir, "entry.txt"), `${negotiation.text}\n`, "utf8");
-console.log(negotiation.text);
+console.log(`${negotiation.text} [${toddlerCharCount}/${negotiation.cap}]`);
